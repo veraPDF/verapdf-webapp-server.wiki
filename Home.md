@@ -1,1 +1,3 @@
-Welcome to the verapdf-webapp-server wiki!
+This wiki contains:
+
+[Server API reference](API-Reference)
