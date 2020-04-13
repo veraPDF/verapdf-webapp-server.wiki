@@ -1,6 +1,12 @@
 # REST resources
 
-## Files service
+1. [File resource](#file-resource)
+   * [upload file](#create-file-resource)
+   * [download file](#download-file)
+   * [get file info](#get-file-data)  
+2. [Status resource](#status)
+   * [get file storage info](#get-file-storage-build-version-info)
+   * [get job service info](#get-job-service-build-version-info)
 
 ### File resource
 
@@ -95,7 +101,7 @@ Content-Type: application/json
 
 #### Operations
 
-##### Get build version info
+##### Get file storage build version info
 
 Request:
 ```
@@ -116,13 +122,7 @@ Content-Type: application/json
 }
 ```
 
-## Job service
-
-### Status
-
-#### Operations
-
-##### Get build version info
+##### Get job service build version info
 
 Request:
 ```
