@@ -6,6 +6,7 @@
    * [get file info](#get-file-data)  
 2. [Validation Job resource](#validation-job-resource)
    * [create job](#create-new-job)
+   * [start job](#start-job-execution)
    * [get job info](#get-job-info)
 3. [Status resource](#status)
    * [get file storage info](#get-file-storage-build-version-info)
@@ -187,6 +188,28 @@ Status: 400 Bad Request
     "message": "Argument parsing failed",
     "timestamp": "2020-05-08T18:31:46.126877Z",
     "status": 400
+}
+```
+##### Start job
+
+Request:
+```
+POST /api/jobs/{jobId}/execution
+```
+
+Response:
+```
+Content-type: application/json
+{
+    "id": "0d622806-a359-426e-af53-705cd7c05d03",
+    "profile": "TAGGED_PDF",
+    "status": "PROCESSING",
+    "tasks": [
+        {
+            "fileId": "f7033d3a-ecae-40ed-bfc0-124b23f7e7b6",
+            "status": "PROCESSING"
+        }
+    ]
 }
 ```
 
