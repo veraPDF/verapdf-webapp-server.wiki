@@ -190,7 +190,7 @@ Status: 400 Bad Request
     "status": 400
 }
 ```
-##### Start job
+##### Start job execution
 
 Request:
 ```
