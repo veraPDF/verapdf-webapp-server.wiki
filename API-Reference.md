@@ -11,6 +11,8 @@
 3. [Status resource](#status)
    * [get file storage info](#get-file-storage-build-version-info)
    * [get job service info](#get-job-service-build-version-info)
+4. [Profiles info](#profiles)
+   * [get list of profiles](#get-list-of-profiles)
 
 ### File resource
 
@@ -282,4 +284,57 @@ Content-Type: application/json
         "group": "org.verapdf"
     }
 }
+```
+
+### Profiles
+
+#### Operations
+
+##### Get list of profiles
+
+Request:
+```
+GET /api/profiles
+```
+
+Response:
+```
+Content-Type: application/json
+[
+    {
+        "profileName": "WCAG_2_1_COMPLETE",
+        "humanReadableName": "WCAG 2.1 (All)",
+        "enabled": true
+    },
+    {
+        "profileName": "WCAG_2_1",
+        "humanReadableName": "WCAG 2.1 (Extra)",
+        "enabled": true
+    },
+    {
+        "profileName": "PDFUA_1_MACHINE",
+        "humanReadableName": "PDF/UA-1 (Machine)",
+        "enabled": true
+    },
+    {
+        "profileName": "PDFUA_1_HUMAN",
+        "humanReadableName": "PDF/UA-1 (Human)",
+        "enabled": false
+    },
+    {
+        "profileName": "TAGGED_PDF",
+        "humanReadableName": "Tagged PDF",
+        "enabled": true
+    },
+    {
+        "profileName": "PDFA_1_A",
+        "humanReadableName": "PDF/A-1A",
+        "enabled": false
+    },
+    {
+        "profileName": "PDFA_1_B",
+        "humanReadableName": "PDF/A-1B",
+        "enabled": false
+    }
+]
 ```
