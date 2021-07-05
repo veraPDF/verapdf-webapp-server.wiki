@@ -240,6 +240,47 @@ Content-type: application/json
 }
 ```
 
+##### Get validation result file
+
+Request:
+
+```
+GET /api/jobs/{jobId}
+```
+
+Response - if job processing finished successfully:
+
+```
+Content-type: application/json
+{
+    "id": "b9760f78-5fde-44c7-9094-e2fc6bd9d813",
+    "profile": "TAGGED_PDF",
+    "status": "CREATED",
+    "tasks": [
+        {
+            "fileId": "8ce1d35f-8acc-4176-b820-28c8419e301a",
+            "status": "FINISHED",
+            "validationResultId": "09a0a566-5f32-4e1d-a3cf-36b10d4300c5"
+        }
+    ]
+}
+```
+
+Then use obtained {validationResultId} as a query parameter to obtain JSON file from file resource:
+ 
+Request:
+```
+GET /api/files/{validationResultId}
+```
+
+Response:
+```
+Content-Type: {contentType}
+{content}
+```
+
+Note that the JSON file with validation result follows the following schema : 
+
 ### Status
 
 #### Operations
