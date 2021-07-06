@@ -279,7 +279,7 @@ Content-Type: {contentType}
 {content}
 ```
 
-Note that the JSON file with validation result follows the following schema : 
+Note that the JSON file with validation result follows the following [schema](https://docs.verapdf.org/cli/validation/#fixed-profiles)
 
 ### Status
 
