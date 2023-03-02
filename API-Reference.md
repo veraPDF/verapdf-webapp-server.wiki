@@ -7,6 +7,7 @@
 2. [Validation Job resource](#validation-job-resource)
    * [create job](#create-new-job)
    * [start job](#start-job-execution)
+   * [cancel job](#cancel-job-execution)
    * [get job info](#get-job-info)
 3. [Status resource](#status)
    * [get file storage info](#get-file-storage-build-version-info)
@@ -223,10 +224,18 @@ Content-type: application/json
 }
 ```
 
+##### Cancel job execution
+
+Request:
+```
+POST /api/jobs/{jobId}/cancel
+```
+
+No response
+
 ##### Get job info
 
 Request:
-
 ```
 GET /api/jobs/{jobId}
 ```
@@ -251,7 +260,6 @@ Content-type: application/json
 ```
 
 Response - processing job:
-
 ```
 Content-type: application/json
 {
@@ -272,13 +280,11 @@ Content-type: application/json
 ##### Get validation result file
 
 Request:
-
 ```
 GET /api/jobs/{jobId}
 ```
 
 Response - if job processing finished successfully:
-
 ```
 Content-type: application/json
 {
