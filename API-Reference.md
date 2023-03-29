@@ -2,6 +2,8 @@
 
 1. [File resource](#file-resource)
    * [upload file](#create-file-resource)
+       * [upload file as multipart file](#create-file-resource-from-multipart-file)
+       * [upload file as url](#create-file-resource-from-url)
    * [download file](#download-file)
    * [get file info](#get-file-data)  
 2. [Validation Job resource](#validation-job-resource)
@@ -29,6 +31,8 @@
 
 ##### Create file resource
 
+##### _Create file resource from multipart file_
+
 Request:
 ```
 POST /api/files
@@ -39,7 +43,7 @@ Content-Disposition: form-data; name="contentMD5"
 
 <file-md5-checksum>
 -----------------------------<random-text>
-Content-Disposition: form-data; name="file"; filename="sample.pdf"
+Content-Disposition: form-data; name="file"; filename="veraPDF-test.pdf"
 Content-Type: application/pdf
 Content-Length: <file-size>
 
@@ -47,7 +51,6 @@ Content-Length: <file-size>
 
 -----------------------------<random-text>--
 ```
-
 Response:
 ```
 Content-Type: application/json
@@ -69,6 +72,37 @@ Status: 400 Bad Request
     "message": "Expected file checksum doesn't match obtained file checksum. Expected: {}, actual: {}",
     "timestamp": "2020-04-13T19:04:07.252735Z",
     "status": 400
+}
+```
+
+##### _Create file resource from url_
+
+Request:
+```
+POST /api/files/url?url=https://.../veraPDF-test.pdf
+```
+
+Response:
+```
+Content-Type: application/json
+{
+    "id": "a8e23984-7b38-474b-8051-824a0b33c836",
+    "contentMD5": "e8a45acde0ba34b5871c787720f72c47",
+    "contentType": "application/pdf",
+    "contentSize": 389194,
+    "fileName": "veraPDF-test.pdf"
+}
+```
+
+Validation errors:
+* malformed url or damaged file:
+```
+Status: 500 Internal server error
+{
+    "error": "Internal Server Error",
+    "message": "Error while extracting file from url and saving it on disk.",
+    "timestamp": "2023-03-22T11:58:08.598894Z",
+    "status": 500
 }
 ```
 ##### Download file
