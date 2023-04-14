@@ -90,7 +90,7 @@ Content-Type: application/json
     "contentMD5": "e8a45acde0ba34b5871c787720f72c47",
     "contentType": "application/pdf",
     "contentSize": 389194,
-    "fileName": "veraPDF-test.pdf"
+    "fileName": "TaggedPDFBestPracticeGuideSyntax.pdf"
 }
 ```
 
